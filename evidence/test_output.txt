@@ -1,0 +1,4 @@
+tests/test_training.py::test_reproducibility_helpers_return_real_values PASSED [ 96%]
+tests/test_training.py::test_lr_sweep_entries_are_well_formed PASSED     [100%]
+
+============================== 28 passed in 2.75s ==============================

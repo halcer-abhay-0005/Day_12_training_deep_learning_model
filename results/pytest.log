@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/apple/Desktop/30_day_learning/Day_12/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/apple/Desktop/30_day_learning/Day_12
+collecting ... collected 28 items
+
+tests/test_training.py::test_plain_sgd_step_is_exactly_lr_times_gradient PASSED [  3%]
+tests/test_training.py::test_momentum_buffer_follows_the_pytorch_convention PASSED [  7%]
+tests/test_training.py::test_momentum_zero_is_plain_sgd PASSED           [ 10%]
+tests/test_training.py::test_unknown_optimiser_fails_loudly PASSED       [ 14%]
+tests/test_training.py::test_adam_first_step_is_about_the_learning_rate PASSED [ 17%]
+tests/test_training.py::test_analytic_gradient_matches_finite_difference PASSED [ 21%]
+tests/test_training.py::test_bce_matches_sklearn_log_loss PASSED         [ 25%]
+tests/test_training.py::test_l2_penalty_excludes_biases PASSED           [ 28%]
+tests/test_training.py::test_epoch_contains_the_expected_number_of_updates PASSED [ 32%]
+tests/test_training.py::test_batch_size_changes_updates_per_epoch PASSED [ 35%]
+tests/test_training.py::test_shuffle_off_repeats_file_order_and_changes_the_result PASSED [ 39%]
+tests/test_training.py::test_same_seed_reproduces_identical_parameters PASSED [ 42%]
+tests/test_training.py::test_different_seed_does_not_reproduce PASSED    [ 46%]
+tests/test_training.py::test_validation_rows_do_not_change_the_fitted_weights PASSED [ 50%]
+tests/test_training.py::test_early_stopping_stops_before_the_cap_and_restores_the_best_epoch PASSED [ 53%]
+tests/test_training.py::test_early_stopping_off_uses_the_full_budget PASSED [ 57%]
+tests/test_training.py::test_dropout_is_active_in_training_and_inactive_at_prediction PASSED [ 60%]
+tests/test_training.py::test_dropout_mask_is_mean_one PASSED             [ 64%]
+tests/test_training.py::test_folds_expand_and_stay_chronological PASSED  [ 67%]
+tests/test_training.py::test_test_block_is_later_than_every_fold PASSED  [ 71%]
+tests/test_training.py::test_variant_specs_are_unique_and_one_change_each PASSED [ 75%]
+tests/test_training.py::test_variant_factories_build_fresh_models PASSED [ 78%]
+tests/test_training.py::test_score_agrees_with_sklearn PASSED            [ 82%]
+tests/test_training.py::test_decision_rule_needs_gain_bigger_than_the_spread PASSED [ 85%]
+tests/test_training.py::test_cross_validation_plumbing PASSED            [ 89%]
+tests/test_training.py::test_bundle_roundtrip_predicts_identically PASSED [ 92%]
+tests/test_training.py::test_reproducibility_helpers_return_real_values PASSED [ 96%]
+tests/test_training.py::test_lr_sweep_entries_are_well_formed PASSED     [100%]
+
+============================== 28 passed in 2.75s ==============================

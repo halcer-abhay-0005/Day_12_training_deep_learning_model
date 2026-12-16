@@ -1,0 +1,20 @@
+18:10:05 INFO Day 12 training experiments
+18:10:05 INFO rows=6000 dev=4800 test=1200 breach_rate=0.193
+18:10:05 INFO test block starts 2026-09-27, not touched today
+18:10:05 INFO running D0_anchor              Day 11 selected config (adam 1e-3, batch 128, L2 1e-2, patience 12)
+18:10:07 INFO running D1_batch32             batch 32 instead of 128 (112 updates/epoch on the largest fold)
+18:10:08 INFO running D2_batch512            batch 512 instead of 128 (7 updates/epoch on the largest fold)
+18:10:10 INFO running D3_sgd_lr0.1           plain SGD lr=0.1 instead of Adam
+18:10:12 INFO running D4_momentum_lr0.05     SGD with momentum 0.9, lr=0.05 instead of Adam
+18:10:12 INFO running D5_adam_lr1e-2         Adam lr=1e-2 (10x the anchor)
+18:10:13 INFO running D6_adam_lr1e-4         Adam lr=1e-4 (10x below the anchor)
+18:10:15 INFO running D7_dropout_0.2         inverted dropout, keep_prob 0.8, no other change
+18:10:18 INFO running D8_no_early_stop       no early stopping, fixed 60 epochs, no best-epoch restore
+18:10:19 INFO running D9_no_shuffle          batches in file order every epoch (chronological, no permutation)
+18:10:20 INFO running D10_batch512_lr4e-3    batch 512 with lr 4e-3, the linear-scaling guess for 4x the batch
+18:10:22 INFO plotting
+18:10:23 INFO learning-rate sweep (final fold only)
+18:10:31 INFO reproducibility checks
+18:10:32 INFO same seed twice: parameters identical=True, max prob diff=0
+18:10:35 INFO checkpoint round-trip: max probability difference=0
+18:10:35 INFO done in 29.7s

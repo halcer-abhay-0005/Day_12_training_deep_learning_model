@@ -1,0 +1,38 @@
+18:10:05 INFO Day 12 training experiments
+18:10:05 INFO rows=6000 dev=4800 test=1200 breach_rate=0.193
+18:10:05 INFO test block starts 2026-09-27, not touched today
+18:10:05 INFO running D0_anchor              Day 11 selected config (adam 1e-3, batch 128, L2 1e-2, patience 12)
+18:10:07 INFO running D1_batch32             batch 32 instead of 128 (112 updates/epoch on the largest fold)
+18:10:08 INFO running D2_batch512            batch 512 instead of 128 (7 updates/epoch on the largest fold)
+18:10:10 INFO running D3_sgd_lr0.1           plain SGD lr=0.1 instead of Adam
+18:10:12 INFO running D4_momentum_lr0.05     SGD with momentum 0.9, lr=0.05 instead of Adam
+18:10:12 INFO running D5_adam_lr1e-2         Adam lr=1e-2 (10x the anchor)
+18:10:13 INFO running D6_adam_lr1e-4         Adam lr=1e-4 (10x below the anchor)
+18:10:15 INFO running D7_dropout_0.2         inverted dropout, keep_prob 0.8, no other change
+18:10:18 INFO running D8_no_early_stop       no early stopping, fixed 60 epochs, no best-epoch restore
+18:10:19 INFO running D9_no_shuffle          batches in file order every epoch (chronological, no permutation)
+18:10:20 INFO running D10_batch512_lr4e-3    batch 512 with lr 4e-3, the linear-scaling guess for 4x the batch
+18:10:22 INFO plotting
+18:10:23 INFO learning-rate sweep (final fold only)
+18:10:31 INFO reproducibility checks
+18:10:32 INFO same seed twice: parameters identical=True, max prob diff=0
+18:10:35 INFO checkpoint round-trip: max probability difference=0
+
+            variant           factor                                                              change  parameters  pr_auc_mean  pr_auc_std  delta_vs_anchor  delta_std  folds_positive  best_epoch_mean  updates_mean  train_seconds_mean                                         decision
+          D0_anchor        reference Day 11 selected config (adam 1e-3, batch 128, L2 1e-2, patience 12)        3649       0.6696      0.0439           0.0000     0.0000               0          81.0000     1677.3333              0.5303                                        reference
+         D1_batch32       batch size     batch 32 instead of 128 (112 updates/epoch on the largest fold)        3649       0.6706      0.0397           0.0009     0.0043               2          39.3333     3654.6667              0.5200 rejected - gain smaller than fold-to-fold spread
+        D2_batch512       batch size      batch 512 instead of 128 (7 updates/epoch on the largest fold)        3649       0.6567      0.0517          -0.0129     0.0094               0         120.0000      640.0000              0.5427   rejected - mean change -0.0129 is not positive
+       D3_sgd_lr0.1        optimiser                                    plain SGD lr=0.1 instead of Adam        3649       0.6638      0.0541          -0.0059     0.0124               2         112.0000     2233.0000              0.5937   rejected - mean change -0.0059 is not positive
+ D4_momentum_lr0.05        optimiser                      SGD with momentum 0.9, lr=0.05 instead of Adam        3649       0.6745      0.0521           0.0049     0.0093               2          37.6667      916.0000              0.2410 rejected - gain smaller than fold-to-fold spread
+     D5_adam_lr1e-2    learning rate                                       Adam lr=1e-2 (10x the anchor)        3649       0.6714      0.0453           0.0017     0.0017               3          24.0000      752.3333              0.2353 rejected - gain smaller than fold-to-fold spread
+     D6_adam_lr1e-4    learning rate                                 Adam lr=1e-4 (10x below the anchor)        3649       0.6289      0.0619          -0.0407     0.0180               0         120.0000     2320.0000              0.7060   rejected - mean change -0.0407 is not positive
+     D7_dropout_0.2   generalisation                    inverted dropout, keep_prob 0.8, no other change        3649       0.6737      0.0453           0.0040     0.0047               2         109.0000     2204.0000              0.8657 rejected - gain smaller than fold-to-fold spread
+   D8_no_early_stop   generalisation           no early stopping, fixed 60 epochs, no best-epoch restore        3649       0.6658      0.0477          -0.0039     0.0044               0          60.0000     1160.0000              0.3530   rejected - mean change -0.0039 is not positive
+      D9_no_shuffle training control   batches in file order every epoch (chronological, no permutation)        3649       0.6648      0.0456          -0.0048     0.0036               0          78.6667     1627.0000              0.4893   rejected - mean change -0.0048 is not positive
+D10_batch512_lr4e-3  batch size x lr   batch 512 with lr 4e-3, the linear-scaling guess for 4x the batch        3649       0.6694      0.0443          -0.0002     0.0019               2          65.0000      419.3333              0.3650   rejected - mean change -0.0002 is not positive
+
+same seed twice: identical weights=True, max prob diff=0
+seed spread (fold 2): [(42, 0.6645), (43, 0.6725), (44, 0.6785)]
+checkpoint round-trip max diff: 0
+total: 29.7s -> results/
+18:10:35 INFO done in 29.7s
