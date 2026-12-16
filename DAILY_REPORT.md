@@ -3,7 +3,7 @@
 - **Developer:** Abhay Gour
 - **Assignment:** Day 12 - Training Deep Learning Models
 - **Date:** 2026-12-16
-- **Repository:**
+- **Repository:** https://github.com/halcer-abhay-0005/Day_12_training_deep_learning_model.git
 - **Pull Request:** N/A - no pull request created
 
 - **Topics learned:** epochs vs batches vs updates, and why an epoch budget only means
