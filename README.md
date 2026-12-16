@@ -88,10 +88,10 @@ the anchor simply gets 1,450 of them before it stops and batch 512 gets 640 befo
 The decisive test is `D10`: batch 512 with `lr=4e-3`, the linear-scaling guess. Across folds it averages
 **419 updates** against the anchor's 1,677, and it recovers the full table score (0.6694 vs
 0.6696); on the final fold it reaches a 0.66 PR-AUC in 504 updates where the anchor needed
-1,450. So the large batch was underfed, not worse. The caveat
-I keep: my patience counter is in epochs, so batch 32 gets 112 extra updates inside the
-same patience window and batch 512 gets 7. That confound is baked into `D1` and `D2`, which
-is another reason not to read either row as a clean statement about batch size.
+1,450. So the large batch was underfed, not worse. The caveat I
+keep: my patience counter is in epochs, so one patience epoch is 113 updates for batch 32
+and 8 for batch 512, against 29 for the anchor. That confound is baked into `D1` and `D2`,
+which is another reason not to read either row as a clean statement about batch size.
 
 ![Batch size: epochs versus updates](results/batch_size_updates.png)
 
@@ -100,7 +100,7 @@ is another reason not to read either row as a clean statement about batch size.
 I wrote down that Adam at `1e-2` would "peak early, oscillate and lose at least 0.02". It
 peaked early, all right — epoch 24 against 81 — and lost nothing: +0.0017 mean, positive in
 all three folds, which the rule still rejects because the deltas are all within 0.004 of
-each other. The instability is visible in the diagnostics, just not in the score: final
+each other. The instability is visible in the final-fold diagnostics, just not in the score: final
 gradient norm 0.162 against 0.038 for the anchor, and six times the mean epoch-to-epoch
 movement in validation loss. Adam is close to scale-free in its step size, so "too high" has
 to mean much higher than I assumed.
@@ -221,25 +221,28 @@ This is the section I re-read before trusting the table.
    step is normalised. The high-learning-rate failure appears one optimiser over, with
    momentum at 0.3.
 2. **"Batch 32 will beat batch 128 at equal epochs."** Right direction, wrong size: +0.0009.
-   The update count more than doubled and the score did not move, which was not my mental model of
-   "more updates = better optimisation".
+   The update count more than doubled and the score did not move, which was not my mental
+   model of "more updates = better optimisation".
 3. **"No shuffling will cost at least 0.01."** It cost 0.0048. Consistent in sign on all
    three folds, too small to claim.
 4. **"No early stopping will cost at least 0.01."** It cost 0.0039. Second day in a row that
    I overestimated what early stopping is worth on this configuration.
-5. **"Dropout will be slightly worse."** It is slightly better (+0.0040). Noise either way,
-   but my prior was wrong about the sign.
+5. **"Dropout will be slightly worse."** It is slightly better (+0.0040). Inside the band I
+   predicted, but with the wrong sign.
 
-One of six expected effects showed up with the predicted magnitude (too-low learning rate).
-Four appeared with the right sign at a fraction of the size. One appeared in a different
-optimiser than the one I named. That ratio is why the rule exists, and it is why I did not
-put the momentum or dropout row in a headline.
+Two of the eight expectations behind this run landed with the magnitude I had in mind: the
+anchor reproducing Day 11, and the too-low learning rate underfitting exactly as described.
+Four came out in the right direction at a fraction of the size. One was inside the band but
+pointed the wrong way, and one was flatly falsified — with the failure turning up in a
+different optimiser than the one I named. That ratio is why the rule exists, and it is why I
+did not put the momentum or dropout row in a headline.
 
 ## Limitations
 
-- **Three folds, 1,200-row validation blocks.** The anchor's fold scores range 0.63–0.72, so the fold
-  spread (±0.04) is an order of magnitude larger than most of the effects measured. Only
-  `D2` and `D6` clear it; everything else is "did not detect", not "no effect".
+- **Three folds, 1,200-row validation blocks.** The anchor's fold scores range 0.63–0.72,
+  so the fold spread (±0.04) is nearly an order of magnitude larger than most of the effects
+  measured. Only `D2` and `D6` clear their own delta spread; everything else is "did not
+  detect", not "no effect".
 - **Seed noise is comparable to the small effects** (sd 0.0070), so a +0.005 row is doubly
   unclaimable: under both fold and seed noise.
 - **Early-stopping patience is counted in epochs.** Small batches therefore get many more

@@ -149,6 +149,6 @@ The plan above is unchanged. These are the places the run departed from it.
    recording that no variant replaced the anchor. The anchor from Day 11 is still the
    configuration I would ship.
 6. **Patience is still counted in epochs.** The plan did not call this out as a confound and
-   the batch comparison suffers for it: batch 32 gets 113 extra updates inside one patience
-   window, batch 512 gets 8. The report says so, and counting patience in updates is the
+   the batch comparison suffers for it: one patience epoch is 113 updates for batch 32 and 8 for
+   batch 512. The report says so, and counting patience in updates is the
    first thing I would change next time.

@@ -18,21 +18,20 @@ anchor stopped at epoch 73, so it made **2,117 updates out of a possible 3,480**
 the number that makes batch results comparable, and it is why the table has an updates
 column rather than just an epochs column.
 
-**Epochs.** More epochs is not automatically more learning. In the sweep, Adam at `lr=1e-4`
-ran to the 120-epoch cap on every fold and was still improving when the budget ran out
-(validation loss 0.657 → 0.630 over the last ten epochs) while scoring 0.0407 below the
-anchor. The same 120 epochs at `lr=1e-3` were enough: it peaked at epoch 61 and spent the
+**Epochs.** More epochs is not automatically more learning. Adam at `lr=1e-4` ran to the
+120-epoch cap on every fold and was still improving when the budget ran out (validation loss
+0.657 → 0.630 over the last ten epochs) while scoring 0.0407 below the anchor. The same 120 epochs at `lr=1e-3` were enough: it peaked at epoch 61 and spent the
 remaining patience epochs confirming the peak. An epoch budget is only meaningful next to a
 learning rate and a batch size; on its own it says nothing.
 
 **Batch size.** Changes two things at once: how many updates you get per pass, and how noisy
-each update is. Batch 32 more than doubled the update count against the anchor and scored +0.0009 —
-noise, not progress. Batch 512 cut updates to 640 for the whole run and scored -0.0129, but
+each update is. Batch 32 more than doubled the update count against the anchor and scored
++0.0009 — noise, not progress. Batch 512 cut updates to 640 for the whole run and scored -0.0129, but
 at a matched 640 updates it was level with the anchor (0.6292 vs 0.6315 on the final fold).
-The same batch 512 with `lr=4e-3` recovered the score in 419 updates. So the batch size
+The same batch 512 with `lr=4e-3` recovered the score at 419 updates on average. So the batch size
 mostly moved the *budget*, and only through the budget did it move the score. This is also
 the honest reason the comparison is not perfectly clean: my patience is counted in epochs,
-so batch 32 gets 113 extra updates inside one patience window and batch 512 gets 8.
+so one patience epoch is 113 updates for batch 32 and 8 for batch 512.
 
 **Shuffle.** With `shuffle=False` every epoch replays the same chronological batches, so each
 epoch's gradient sequence has the same bias and the model sees a non-stationary ordering
